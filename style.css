@@ -154,3 +154,153 @@ body {
   color: var(--muted);
   font-size: 0.85rem;
 }
+
+.field-label,
+.password-length label,
+.password-sets legend {
+  color: var(--text);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.password-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.password-output {
+  flex: 1;
+  min-width: 0;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-family: ui-monospace, "Cascadia Code", "Segoe UI Mono", monospace;
+  font-size: 0.92rem;
+}
+
+.password-output:focus-visible,
+.password-length input:focus-visible,
+.password-sets input:focus-visible,
+.btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.btn {
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #0f172a;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 800;
+  padding: 0.6rem 0.85rem;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: var(--accent-hover);
+  color: #f8fafc;
+}
+
+.btn-secondary {
+  background: var(--bg);
+  color: var(--text);
+  border-color: var(--border);
+  font-weight: 700;
+}
+
+.btn-secondary:hover {
+  border-color: var(--accent);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.password-length {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.password-length output {
+  color: var(--accent);
+  font-weight: 800;
+}
+
+.password-length input {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.password-sets {
+  border: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.85rem;
+  margin: 0;
+  padding: 0;
+}
+
+.password-sets legend {
+  margin-bottom: 0.35rem;
+  padding: 0;
+}
+
+.password-sets label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.password-error {
+  color: #ef4444;
+  font-size: 0.85rem;
+}
+
+.strength {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.strength-meta,
+#password-strength-label {
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.strength-track {
+  height: 0.45rem;
+  border-radius: 999px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.strength-fill {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: inherit;
+  transition: width 180ms ease, background-color 180ms ease;
+}
+
+.strength[data-level="1"] .strength-fill { width: 25%; background: #ef4444; }
+.strength[data-level="2"] .strength-fill { width: 50%; background: #f59e0b; }
+.strength[data-level="3"] .strength-fill { width: 75%; background: #38bdf8; }
+.strength[data-level="4"] .strength-fill { width: 100%; background: #22c55e; }
+
+.strength[data-level="1"] #password-strength-label { color: #ef4444; }
+.strength[data-level="2"] #password-strength-label { color: #f59e0b; }
+.strength[data-level="3"] #password-strength-label { color: var(--accent); }
+.strength[data-level="4"] #password-strength-label { color: #22c55e; }
+
+#password-strength-detail {
+  color: var(--muted);
+  font-size: 0.85rem;
+}

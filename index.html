@@ -27,7 +27,53 @@
     </section>
 
     <section class="grid" id="toolkit-grid">
-      <!-- IDE #3 (Cursor): Add Password Generator & Strength Checker card here -->
+      <article class="card" id="password-card">
+        <h2>Password Generator &amp; Strength Checker</h2>
+        <p>Create a random password, or type your own to rate its strength.</p>
+
+        <label class="field-label" for="password-output">Password</label>
+        <div class="password-row">
+          <input
+            class="password-output"
+            id="password-output"
+            type="text"
+            inputmode="text"
+            autocomplete="off"
+            spellcheck="false"
+            autocapitalize="off"
+            placeholder="Generate or type a password"
+            aria-describedby="password-strength-label password-strength-detail"
+          />
+          <button class="btn btn-secondary" id="password-copy" type="button">Copy</button>
+        </div>
+
+        <div class="password-length">
+          <label for="password-length">Length <output id="password-length-value" for="password-length">16</output></label>
+          <input id="password-length" type="range" min="8" max="64" value="16" />
+        </div>
+
+        <fieldset class="password-sets">
+          <legend>Character sets</legend>
+          <label><input id="password-upper" type="checkbox" checked /> A–Z</label>
+          <label><input id="password-lower" type="checkbox" checked /> a–z</label>
+          <label><input id="password-numbers" type="checkbox" checked /> 0–9</label>
+          <label><input id="password-symbols" type="checkbox" checked /> Symbols</label>
+        </fieldset>
+
+        <p class="password-error" id="password-error" role="alert" hidden>Choose at least one character set.</p>
+
+        <button class="btn" id="password-generate" type="button">Generate</button>
+
+        <div class="strength" id="password-strength" data-level="0">
+          <div class="strength-meta">
+            <span id="password-strength-label">Strength: None</span>
+          </div>
+          <div class="strength-track" aria-hidden="true">
+            <span class="strength-fill"></span>
+          </div>
+          <p id="password-strength-detail">Enter or generate a password.</p>
+        </div>
+      </article>
       <!-- IDE #4 (Windsurf): Add Pomodoro Focus Timer card here -->
       <!-- IDE #5 (Zed): Add Quick Notes card here -->
       <!-- IDE #6 (Trae): Add SHA-256 Hash Generator card here -->

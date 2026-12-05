@@ -51,3 +51,145 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 });
+
+// IDE #3 (Cursor): Password Generator & Strength Checker
+document.addEventListener("DOMContentLoaded", () => {
+  const output = document.getElementById("password-output");
+  const lengthInput = document.getElementById("password-length");
+  const lengthValue = document.getElementById("password-length-value");
+  const generateButton = document.getElementById("password-generate");
+  const copyButton = document.getElementById("password-copy");
+  const error = document.getElementById("password-error");
+  const strength = document.getElementById("password-strength");
+  const strengthLabel = document.getElementById("password-strength-label");
+  const strengthDetail = document.getElementById("password-strength-detail");
+  const setInputs = {
+    upper: document.getElementById("password-upper"),
+    lower: document.getElementById("password-lower"),
+    numbers: document.getElementById("password-numbers"),
+    symbols: document.getElementById("password-symbols"),
+  };
+
+  if (!output || !lengthInput || !generateButton || !strength) return;
+
+  const charsets = {
+    upper: "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+    lower: "abcdefghijklmnopqrstuvwxyz",
+    numbers: "0123456789",
+    symbols: "!@#$%^&*()-_=+[]{}:,.?",
+  };
+
+  const strengthCopy = {
+    0: ["None", "Enter or generate a password."],
+    1: ["Weak", "Too short or too easy to guess."],
+    2: ["Fair", "Add length and another character type."],
+    3: ["Good", "A solid mix. Extra length makes it stronger."],
+    4: ["Strong", "Long and varied enough for most accounts."],
+  };
+
+  const randomIndex = (size) => {
+    const values = new Uint32Array(1);
+    const limit = Math.floor(0x100000000 / size) * size;
+    let value = 0;
+    do {
+      crypto.getRandomValues(values);
+      value = values[0];
+    } while (value >= limit);
+    return value % size;
+  };
+
+  const selectedCharsets = () =>
+    Object.entries(setInputs)
+      .filter(([, input]) => input?.checked)
+      .map(([name]) => charsets[name]);
+
+  const generatePassword = () => {
+    const pools = selectedCharsets();
+    if (pools.length === 0) {
+      error.hidden = false;
+      return;
+    }
+
+    error.hidden = true;
+    const length = Number(lengthInput.value);
+    const chars = [];
+
+    pools.forEach((pool) => {
+      chars.push(pool[randomIndex(pool.length)]);
+    });
+
+    const alphabet = pools.join("");
+    while (chars.length < length) {
+      chars.push(alphabet[randomIndex(alphabet.length)]);
+    }
+
+    for (let index = chars.length - 1; index > 0; index -= 1) {
+      const swap = randomIndex(index + 1);
+      [chars[index], chars[swap]] = [chars[swap], chars[index]];
+    }
+
+    output.value = chars.join("");
+    updateStrength();
+  };
+
+  const assessStrength = (password) => {
+    if (!password) return 0;
+
+    let points = 0;
+    if (password.length >= 8) points += 1;
+    if (password.length >= 12) points += 1;
+    if (password.length >= 16) points += 1;
+    if (/[a-z]/.test(password)) points += 1;
+    if (/[A-Z]/.test(password)) points += 1;
+    if (/\d/.test(password)) points += 1;
+    if (/[^A-Za-z0-9]/.test(password)) points += 1;
+    if (/(.)\1{3,}/.test(password)) points -= 1;
+
+    const common = ["password", "qwerty", "letmein", "123456", "111111", "abc123"];
+    if (common.some((word) => password.toLowerCase().includes(word))) {
+      points = Math.min(points, 1);
+    }
+
+    if (password.length < 8) return 1;
+    if (points <= 3) return 1;
+    if (points <= 5) return 2;
+    if (points <= 6) return 3;
+    return 4;
+  };
+
+  const updateStrength = () => {
+    const level = assessStrength(output.value);
+    const [label, detail] = strengthCopy[level];
+    strength.dataset.level = String(level);
+    strengthLabel.textContent = `Strength: ${label}`;
+    strengthDetail.textContent = detail;
+  };
+
+  lengthInput.addEventListener("input", () => {
+    lengthValue.textContent = lengthInput.value;
+  });
+
+  output.addEventListener("input", updateStrength);
+  generateButton.addEventListener("click", generatePassword);
+
+  copyButton?.addEventListener("click", async () => {
+    if (!output.value) return;
+    const original = copyButton.textContent;
+
+    try {
+      await navigator.clipboard.writeText(output.value);
+      copyButton.textContent = "Copied";
+    } catch (copyError) {
+      output.focus();
+      output.select();
+      copyButton.textContent = "Select";
+      console.warn("Password could not be copied to the clipboard.", copyError);
+    }
+
+    window.setTimeout(() => {
+      copyButton.textContent = original;
+    }, 1200);
+  });
+
+  generatePassword();
+});
