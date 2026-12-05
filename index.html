@@ -131,7 +131,37 @@
 
         <p class="hash-meta" id="hash-meta">Enter text to generate a hash.</p>
       </article>
-      <!-- IDE #7 (Qoder): Add Reaction-Time Mini Game card here -->
+      <article class="card reaction-card" id="reaction-card">
+        <h2>Reaction-Time Mini Game</h2>
+        <p>Wait for the pad to turn green, then click as fast as you can. Best time is saved in your browser.</p>
+
+        <button class="reaction-pad" id="reaction-pad" type="button" data-state="idle" aria-label="Reaction pad">
+          <span class="reaction-time" id="reaction-time">—</span>
+          <span class="reaction-hint" id="reaction-hint" role="status" aria-live="polite">Press Start to play</span>
+        </button>
+
+        <div class="reaction-stats">
+          <div class="reaction-stat">
+            <span class="reaction-stat-label">Last</span>
+            <span class="reaction-stat-value" id="reaction-last">—</span>
+          </div>
+          <div class="reaction-stat">
+            <span class="reaction-stat-label">Best</span>
+            <span class="reaction-stat-value" id="reaction-best">—</span>
+          </div>
+          <div class="reaction-stat">
+            <span class="reaction-stat-label">Average</span>
+            <span class="reaction-stat-value" id="reaction-avg">—</span>
+          </div>
+        </div>
+
+        <p class="reaction-meta" id="reaction-meta">No attempts yet.</p>
+
+        <div class="reaction-controls">
+          <button class="btn" id="reaction-start" type="button">Start</button>
+          <button class="btn btn-secondary" id="reaction-clear" type="button">Reset stats</button>
+        </div>
+      </article>
       <article class="card placeholder-card" id="starter-card">
         <h2>Relay Status: Step 1 Complete</h2>
         <p>Starter shell created by <strong>Antigravity</strong>. Open this project in the next IDE and tell it to complete the next step in <code>HANDOFF.md</code>!</p>

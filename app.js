@@ -398,3 +398,148 @@ document.addEventListener("DOMContentLoaded", () => {
 
   update();
 });
+
+// Step 7: Reaction-Time Mini Game (best time persisted in localStorage)
+document.addEventListener("DOMContentLoaded", () => {
+  const pad = document.getElementById("reaction-pad");
+  const timeEl = document.getElementById("reaction-time");
+  const hintEl = document.getElementById("reaction-hint");
+  const lastEl = document.getElementById("reaction-last");
+  const bestEl = document.getElementById("reaction-best");
+  const avgEl = document.getElementById("reaction-avg");
+  const meta = document.getElementById("reaction-meta");
+  const startButton = document.getElementById("reaction-start");
+  const resetButton = document.getElementById("reaction-clear");
+
+  if (!pad || !timeEl || !hintEl || !lastEl || !bestEl || !avgEl || !meta || !startButton || !resetButton) return;
+
+  const BEST_KEY = "nine-ide-relay-reaction-best";
+  const DASH = "—";
+
+  let state = "idle"; // idle | waiting | ready | done | false
+  let greenAt = 0;
+  let waitId = null;
+  let attempts = [];
+
+  const readBest = () => {
+    try {
+      const stored = Number(localStorage.getItem(BEST_KEY));
+      return Number.isInteger(stored) && stored > 0 ? stored : null;
+    } catch {
+      return null;
+    }
+  };
+
+  let best = readBest();
+
+  const formatMs = (ms) => `${ms} ms`;
+
+  const renderStats = () => {
+    const total = attempts.reduce((sum, ms) => sum + ms, 0);
+    lastEl.textContent = attempts.length ? formatMs(attempts[attempts.length - 1]) : DASH;
+    bestEl.textContent = best === null ? DASH : formatMs(best);
+    avgEl.textContent = attempts.length ? formatMs(Math.round(total / attempts.length)) : DASH;
+
+    if (!attempts.length) {
+      meta.textContent = "No attempts yet — your best time is kept in this browser.";
+    } else {
+      meta.textContent = `${attempts.length} ${attempts.length === 1 ? "attempt" : "attempts"} this session.`;
+    }
+  };
+
+  const setState = (next, hint) => {
+    state = next;
+    pad.dataset.state = next;
+    hintEl.textContent = hint;
+    startButton.disabled = next === "waiting" || next === "ready";
+  };
+
+  const clearWait = () => {
+    if (waitId !== null) {
+      clearTimeout(waitId);
+      waitId = null;
+    }
+  };
+
+  const arm = () => {
+    clearWait();
+    greenAt = 0;
+    timeEl.textContent = DASH;
+    setState("waiting", "Wait for green…");
+    waitId = window.setTimeout(() => {
+      waitId = null;
+      greenAt = performance.now();
+      setState("ready", "CLICK!");
+    }, 1200 + Math.random() * 2300);
+  };
+
+  const falseStart = () => {
+    clearWait();
+    timeEl.textContent = DASH;
+    setState("false", "Too soon! Click the pad to try again.");
+    meta.textContent = "You clicked before it turned green.";
+  };
+
+  const record = () => {
+    const ms = Math.max(1, Math.round(performance.now() - greenAt));
+    attempts.push(ms);
+    timeEl.textContent = formatMs(ms);
+
+    let hint = "Got it — click to go again.";
+    if (best === null || ms < best) {
+      best = ms;
+      try {
+        localStorage.setItem(BEST_KEY, String(ms));
+      } catch {
+        // Best time will not persist, but the session result still counts
+      }
+      hint = "New best time!";
+    } else if (ms < 250) {
+      hint = "Lightning fast!";
+    }
+
+    setState("done", hint);
+    renderStats();
+  };
+
+  const play = () => {
+    if (state === "waiting") return falseStart();
+    if (state === "ready") return record();
+    arm();
+  };
+
+  const reset = () => {
+    clearWait();
+    attempts = [];
+    best = null;
+    greenAt = 0;
+    timeEl.textContent = DASH;
+    try {
+      localStorage.removeItem(BEST_KEY);
+    } catch {
+      // Ignore storage access errors
+    }
+    setState("idle", "Press Start to play");
+    renderStats();
+  };
+
+  pad.addEventListener("pointerdown", (event) => {
+    event.preventDefault();
+    pad.focus(); // Keep keyboard play working after a mouse or touch click
+    play();
+  });
+
+  pad.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    event.preventDefault();
+    if (!event.repeat) play();
+  });
+
+  startButton.addEventListener("click", arm);
+  resetButton.addEventListener("click", reset);
+
+  if (best !== null) {
+    hintEl.textContent = `Press Start to play · Best ${formatMs(best)}`;
+  }
+  renderStats();
+});

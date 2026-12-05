@@ -441,3 +441,124 @@ body {
   color: var(--muted);
   font-size: 0.82rem;
 }
+
+/* Step 7: Reaction-Time Mini Game Card */
+.reaction-pad {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 150px;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.reaction-pad:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.reaction-pad[data-state="waiting"] {
+  background: rgba(245, 158, 11, 0.16);
+  border-color: #f59e0b;
+}
+
+.reaction-pad[data-state="ready"] {
+  background: #22c55e;
+  border-color: #16a34a;
+}
+
+.reaction-pad[data-state="ready"] .reaction-hint {
+  color: #052e16;
+}
+
+.reaction-pad[data-state="false"] {
+  background: rgba(239, 68, 68, 0.16);
+  border-color: #ef4444;
+}
+
+.reaction-pad[data-state="false"] .reaction-hint {
+  color: #ef4444;
+}
+
+.reaction-pad[data-state="done"] {
+  border-color: var(--accent);
+}
+
+.reaction-time {
+  font-family: ui-monospace, "Cascadia Code", "Segoe UI Mono", monospace;
+  font-size: 2.4rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+.reaction-hint {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.reaction-pad[data-state="ready"] .reaction-time {
+  color: #052e16;
+}
+
+.reaction-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+
+.reaction-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.55rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+}
+
+.reaction-stat-label {
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.reaction-stat-value {
+  font-family: ui-monospace, "Cascadia Code", "Segoe UI Mono", monospace;
+  font-size: 0.92rem;
+  font-weight: 800;
+}
+
+#reaction-best {
+  color: var(--accent);
+}
+
+.reaction-meta {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.reaction-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.reaction-controls .btn {
+  flex: 1;
+  min-width: 5.5rem;
+}
