@@ -74,7 +74,25 @@
           <p id="password-strength-detail">Enter or generate a password.</p>
         </div>
       </article>
-      <!-- IDE #4 (Windsurf): Add Pomodoro Focus Timer card here -->
+      <article class="card pomodoro-card" id="pomodoro-card">
+        <h2>Pomodoro Focus Timer</h2>
+        <p>Work in focused 25-minute intervals, then take a short break.</p>
+
+        <div class="pomodoro-display" role="timer">
+          <span class="pomodoro-time" id="pomodoro-time">25:00</span>
+          <span class="pomodoro-status" id="pomodoro-status" aria-live="polite">Ready</span>
+        </div>
+
+        <div class="pomodoro-progress" aria-hidden="true">
+          <span id="pomodoro-progress-fill"></span>
+        </div>
+
+        <div class="pomodoro-controls">
+          <button class="btn" id="pomodoro-start" type="button">Start</button>
+          <button class="btn btn-secondary" id="pomodoro-pause" type="button" disabled>Pause</button>
+          <button class="btn btn-secondary" id="pomodoro-reset" type="button">Reset</button>
+        </div>
+      </article>
       <!-- IDE #5 (Zed): Add Quick Notes card here -->
       <!-- IDE #6 (Trae): Add SHA-256 Hash Generator card here -->
       <!-- IDE #7 (Qoder): Add Reaction-Time Mini Game card here -->

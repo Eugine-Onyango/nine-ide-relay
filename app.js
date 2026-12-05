@@ -193,3 +193,85 @@ document.addEventListener("DOMContentLoaded", () => {
 
   generatePassword();
 });
+
+// IDE #4 (Windsurf): Pomodoro Focus Timer
+document.addEventListener("DOMContentLoaded", () => {
+  const timeEl = document.getElementById("pomodoro-time");
+  const statusEl = document.getElementById("pomodoro-status");
+  const progressFill = document.getElementById("pomodoro-progress-fill");
+  const startButton = document.getElementById("pomodoro-start");
+  const pauseButton = document.getElementById("pomodoro-pause");
+  const resetButton = document.getElementById("pomodoro-reset");
+
+  if (!timeEl || !statusEl || !progressFill || !startButton || !pauseButton || !resetButton) return;
+
+  const duration = 25 * 60 * 1000;
+  let remaining = duration;
+  let endsAt = 0;
+  let timerId = null;
+
+  const formatTime = (milliseconds) => {
+    const totalSeconds = Math.ceil(milliseconds / 1000);
+    const minutes = Math.floor(totalSeconds / 60);
+    const seconds = totalSeconds % 60;
+    return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+  };
+
+  const render = (status) => {
+    timeEl.textContent = formatTime(remaining);
+    statusEl.textContent = status;
+    progressFill.style.width = `${((duration - remaining) / duration) * 100}%`;
+    startButton.disabled = timerId !== null;
+    pauseButton.disabled = timerId === null;
+  };
+
+  const tick = () => {
+    remaining = Math.min(duration, Math.max(0, endsAt - Date.now()));
+
+    if (remaining <= 0) {
+      clearInterval(timerId);
+      timerId = null;
+      endsAt = 0;
+      render("Complete — take a break");
+      return;
+    }
+
+    render("Focusing");
+  };
+
+  const start = () => {
+    if (timerId !== null) return;
+    if (remaining <= 0) remaining = duration;
+
+    endsAt = Date.now() + remaining;
+    timerId = window.setInterval(tick, 250);
+    tick();
+  };
+
+  const pause = () => {
+    if (timerId === null) return;
+
+    clearInterval(timerId);
+    timerId = null;
+    remaining = Math.min(duration, Math.max(0, endsAt - Date.now()));
+    endsAt = 0;
+    render(remaining === duration ? "Ready" : "Paused");
+  };
+
+  const reset = () => {
+    if (timerId !== null) {
+      clearInterval(timerId);
+      timerId = null;
+    }
+
+    remaining = duration;
+    endsAt = 0;
+    render("Ready");
+  };
+
+  startButton.addEventListener("click", start);
+  pauseButton.addEventListener("click", pause);
+  resetButton.addEventListener("click", reset);
+
+  render("Ready");
+});

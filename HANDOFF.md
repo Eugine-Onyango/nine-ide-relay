@@ -3,15 +3,15 @@
 ## Current Status
 - **Branch:** `main`
 - **Stack:** Plain HTML + CSS + JavaScript (zero dependencies; open `index.html` in any browser)
-- **Progress:** Step 3 of 9 complete (by **Cursor**, verified & pushed by **Antigravity**)
+- **Progress:** Step 4 of 9 complete (by **Windsurf**)
 
 ## What's Done
 - **Step 1 (Antigravity):** Created project folder, Git repo, `.gitignore`, `AGENTS.md`, `.github/copilot-instructions.md`, `HANDOFF.md`, and the starter dashboard shell (`index.html`, `style.css`, `app.js`).
 - **Step 2 (VS Code + Copilot):** Added the Light / Dark Mode toggle in `#topbar-controls`, with CSS theme variables and `localStorage` persistence.
 - **Step 3 (Cursor + Antigravity):** Added the Password Generator & Strength Checker card (`#password-card`) in `#toolkit-grid` with length slider, character set toggles, copy button, and live strength meter.
+- **Step 4 (Windsurf):** Added the Pomodoro Focus Timer card (`#pomodoro-card`) in `#toolkit-grid` with Start / Pause / Reset controls, a 25-minute countdown, status text, and progress bar.
 
 ## Next Steps
-- **Step 4 (Windsurf):** Add a **Pomodoro Focus Timer** card (Start / Pause / Reset) in `#toolkit-grid`.
 - **Step 5 (Zed):** Add a **Quick Notes** card (auto-saved in `localStorage`) in `#toolkit-grid`.
 - **Step 6 (Trae):** Add a **SHA-256 Hash Generator** card (using `crypto.subtle`) in `#toolkit-grid`.
 - **Step 7 (Qoder):** Add a **Reaction-Time Mini Game** card (click when green, tracks best ms) in `#toolkit-grid`.
