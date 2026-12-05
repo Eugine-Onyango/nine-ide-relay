@@ -323,3 +323,78 @@ document.addEventListener("DOMContentLoaded", () => {
     textarea.focus();
   });
 });
+
+// Step 6: SHA-256 Hash Generator Card (Web Crypto API)
+document.addEventListener("DOMContentLoaded", () => {
+  const input = document.getElementById("hash-input");
+  const output = document.getElementById("hash-output");
+  const copyButton = document.getElementById("hash-copy");
+  const meta = document.getElementById("hash-meta");
+  if (!input || !output || !copyButton || !meta) return;
+
+  const subtle = window.crypto?.subtle;
+  if (!subtle) {
+    output.textContent = "Unavailable";
+    meta.textContent = "Web Crypto API is unavailable here. Use https:// or localhost.";
+    input.disabled = true;
+    copyButton.disabled = true;
+    return;
+  }
+
+  const encoder = new TextEncoder();
+  const EMPTY = "—";
+  let latestRequest = 0;
+
+  const toHex = (buffer) =>
+    Array.from(new Uint8Array(buffer))
+      .map((byte) => byte.toString(16).padStart(2, "0"))
+      .join("");
+
+  const hashText = async (text) => {
+    const requestId = ++latestRequest;
+    try {
+      const digest = await subtle.digest("SHA-256", encoder.encode(text));
+      if (requestId !== latestRequest) return; // A newer input arrived first
+      const hex = toHex(digest);
+      output.textContent = hex;
+      meta.textContent = `${hex.length * 4}-bit hash · ${text.length} ${text.length === 1 ? "char" : "chars"} hashed`;
+    } catch (error) {
+      if (requestId !== latestRequest) return;
+      output.textContent = "Error";
+      meta.textContent = "Hashing failed. Please try again.";
+      console.warn("SHA-256 hashing failed.", error);
+    }
+  };
+
+  const update = () => {
+    if (!input.value) {
+      latestRequest += 1;
+      output.textContent = EMPTY;
+      meta.textContent = "Enter text to generate a hash.";
+      return;
+    }
+    hashText(input.value);
+  };
+
+  input.addEventListener("input", update);
+
+  copyButton.addEventListener("click", async () => {
+    const value = output.textContent;
+    if (!value || value === EMPTY || value === "Error" || value === "Unavailable") return;
+    const original = copyButton.textContent;
+
+    try {
+      await navigator.clipboard.writeText(value);
+      copyButton.textContent = "Copied";
+    } catch (copyError) {
+      copyButton.textContent = "Failed";
+      console.warn("Hash could not be copied to the clipboard.", copyError);
+    }
+
+    window.setTimeout(() => {
+      copyButton.textContent = original;
+    }, 1200);
+  });
+
+  update();
+});

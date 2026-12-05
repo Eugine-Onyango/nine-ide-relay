@@ -110,7 +110,27 @@
           <button class="btn btn-secondary" id="notes-clear" type="button">Clear</button>
         </div>
       </article>
-      <!-- IDE #6 (Trae): Add SHA-256 Hash Generator card here -->
+      <article class="card hash-card" id="hash-card">
+        <h2>SHA-256 Hash Generator</h2>
+        <p>Hash any text locally with the browser's built-in Web Crypto API — nothing leaves your device.</p>
+
+        <label class="field-label" for="hash-input">Input text</label>
+        <textarea
+          class="hash-input"
+          id="hash-input"
+          rows="3"
+          placeholder="Type or paste text to hash..."
+          aria-label="Text to hash"
+        ></textarea>
+
+        <label class="field-label" for="hash-output">SHA-256 hash (hex)</label>
+        <div class="hash-row">
+          <output class="hash-output" id="hash-output" aria-live="polite">—</output>
+          <button class="btn btn-secondary" id="hash-copy" type="button">Copy</button>
+        </div>
+
+        <p class="hash-meta" id="hash-meta">Enter text to generate a hash.</p>
+      </article>
       <!-- IDE #7 (Qoder): Add Reaction-Time Mini Game card here -->
       <article class="card placeholder-card" id="starter-card">
         <h2>Relay Status: Step 1 Complete</h2>
