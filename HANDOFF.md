@@ -3,13 +3,13 @@
 ## Current Status
 - **Branch:** `main`
 - **Stack:** Plain HTML + CSS + JavaScript (zero dependencies; open `index.html` in any browser)
-- **Progress:** Step 1 of 9 complete (by **Antigravity**)
+- **Progress:** Step 2 of 9 complete (by **VS Code + Copilot**)
 
 ## What's Done
 - **Step 1 (Antigravity):** Created project folder, Git repo, `.gitignore`, `AGENTS.md`, `.github/copilot-instructions.md`, `HANDOFF.md`, and the starter dashboard shell (`index.html`, `style.css`, `app.js`).
+- **Step 2 (VS Code + Copilot):** Added the Light / Dark Mode toggle in `#topbar-controls`, with CSS theme variables and `localStorage` persistence.
 
 ## Next Steps
-- **Step 2 (VS Code + Copilot):** Add a **Light / Dark Mode toggle** button in `#topbar-controls` (saved in `localStorage`, updating CSS variables for light theme).
 - **Step 3 (Cursor):** Add a **Password Generator & Strength Checker** card in `#toolkit-grid`.
 - **Step 4 (Windsurf):** Add a **Pomodoro Focus Timer** card (Start / Pause / Reset) in `#toolkit-grid`.
 - **Step 5 (Zed):** Add a **Quick Notes** card (auto-saved in `localStorage`) in `#toolkit-grid`.
