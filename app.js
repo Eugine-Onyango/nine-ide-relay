@@ -543,3 +543,38 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   renderStats();
 });
+
+// IDE #8 (Kiro): Live World Clock — Nairobi (EAT, UTC+3), UTC, London (Europe/London)
+document.addEventListener("DOMContentLoaded", () => {
+  const nbiEl = document.getElementById("clock-nbi");
+  const utcEl = document.getElementById("clock-utc");
+  const lonEl = document.getElementById("clock-lon");
+
+  if (!nbiEl || !utcEl || !lonEl) return;
+
+  const pad2 = (n) => String(n).padStart(2, "0");
+
+  const formatZoned = (date, timeZone) => {
+    // Intl.DateTimeFormat gives us the wall-clock time in the target zone.
+    const parts = new Intl.DateTimeFormat("en-GB", {
+      timeZone,
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: false,
+    }).formatToParts(date);
+
+    const get = (type) => parts.find((p) => p.type === type)?.value ?? "00";
+    return `${get("hour")}:${get("minute")}:${get("second")}`;
+  };
+
+  const tick = () => {
+    const now = new Date();
+    nbiEl.textContent = formatZoned(now, "Africa/Nairobi");
+    utcEl.textContent = `${pad2(now.getUTCHours())}:${pad2(now.getUTCMinutes())}:${pad2(now.getUTCSeconds())}`;
+    lonEl.textContent = formatZoned(now, "Europe/London");
+  };
+
+  tick();
+  window.setInterval(tick, 1000);
+});
