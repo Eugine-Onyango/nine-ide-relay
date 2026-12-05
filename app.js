@@ -275,3 +275,51 @@ document.addEventListener("DOMContentLoaded", () => {
 
   render("Ready");
 });
+
+// Step 5: Quick Notes Card (auto-saved in localStorage)
+document.addEventListener("DOMContentLoaded", () => {
+  const textarea = document.getElementById("notes-textarea");
+  const meta = document.getElementById("notes-meta");
+  const clearBtn = document.getElementById("notes-clear");
+  if (!textarea || !meta || !clearBtn) return;
+
+  const STORAGE_KEY = "nine-ide-relay-quick-notes";
+  let saveTimer = null;
+
+  const updateMeta = (status) => {
+    const len = textarea.value.length;
+    meta.textContent = `${len} ${len === 1 ? "char" : "chars"} · ${status}`;
+  };
+
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved !== null) textarea.value = saved;
+  } catch {
+    // Ignore storage access errors
+  }
+  updateMeta("Saved");
+
+  textarea.addEventListener("input", () => {
+    updateMeta("Saving...");
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => {
+      try {
+        localStorage.setItem(STORAGE_KEY, textarea.value);
+        updateMeta("Saved");
+      } catch {
+        updateMeta("Save failed");
+      }
+    }, 250);
+  });
+
+  clearBtn.addEventListener("click", () => {
+    textarea.value = "";
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch {
+      // Ignore storage access errors
+    }
+    updateMeta("Cleared");
+    textarea.focus();
+  });
+});

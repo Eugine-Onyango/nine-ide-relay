@@ -93,7 +93,23 @@
           <button class="btn btn-secondary" id="pomodoro-reset" type="button">Reset</button>
         </div>
       </article>
-      <!-- IDE #5 (Zed): Add Quick Notes card here -->
+      <article class="card notes-card" id="notes-card">
+        <h2>Quick Notes</h2>
+        <p>Jot down quick ideas or commands — auto-saved in your browser.</p>
+
+        <textarea
+          class="notes-textarea"
+          id="notes-textarea"
+          rows="6"
+          placeholder="Type your notes here..."
+          aria-label="Quick notes"
+        ></textarea>
+
+        <div class="notes-footer">
+          <span class="notes-meta" id="notes-meta">0 chars · Saved</span>
+          <button class="btn btn-secondary" id="notes-clear" type="button">Clear</button>
+        </div>
+      </article>
       <!-- IDE #6 (Trae): Add SHA-256 Hash Generator card here -->
       <!-- IDE #7 (Qoder): Add Reaction-Time Mini Game card here -->
       <article class="card placeholder-card" id="starter-card">
